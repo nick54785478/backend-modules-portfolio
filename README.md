@@ -20,7 +20,7 @@
 ## 模組導覽
 
 | 導覽分類 | 模組 | 核心定位 | 技術亮點 |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | 文件與試算表處理 | [pdf-module](https://github.com/nick54785478/pdf-module) | 企業級 PDF 產製、分析與安全防護 | OpenPDF、Apache PDFBox、Eclipse BIRT；浮水印、AES 權限保護、PKCS#7 / PAdES 簽章、文字與圖片解析 |
 | 文件與試算表處理 | [excel-module](https://github.com/nick54785478/excel-module) | 高效能 Excel 匯入匯出及製造業 BOM 處理 | FastExcel、Apache POI、JXLS；百萬級串流、平行分片、動態公式、規則檢核與錯誤回標 |
 | 文件與試算表處理 | [customized-validation-module](https://github.com/nick54785478/customized-validation-module) | Excel 範本資料驗證與規則外部化 | 雙層範本防腐、SpEL 動態規則、REST／MinIO／S3／批次串流、精確錯誤儲存格回報 |
