@@ -23,7 +23,7 @@
 | --- | --- | --- | --- | --- |
 | [pdf-module](https://github.com/nick54785478/pdf-module) | PDF 文件處理與簽章 | 提供企業級 PDF 產製、內容分析與安全防護能力，涵蓋文件產出、內容擷取及簽章保護等情境 | OpenPDF、Apache PDFBox、Eclipse BIRT；浮水印、AES 權限保護、PKCS#7 / PAdES 簽章、文字與圖片解析 | 文件與試算表處理 |
 | [excel-module](https://github.com/nick54785478/excel-module) | Excel 匯入匯出與 BOM 處理 | 支援大量試算表資料匯入匯出，並處理製造業 BOM 等複雜資料情境 | FastExcel、Apache POI、JXLS；百萬級串流、平行分片、動態公式、規則檢核與錯誤回標 | 文件與試算表處理 |
-| [customized-validation-module](https://github.com/nick54785478/customized-validation-module) | Excel 範本與資料驗證 | 將 Excel 範本及資料檢核規則外部化，支援批次資料驗證與精確錯誤定位 | 雙層範本防腐、SpEL 動態規則、REST／MinIO／S3／批次串流、精確錯誤儲存格回報 | 文件與試算表處理 |
+| [customized-validation-module](https://github.com/nick54785478/customized-validation-module) | Excel 範本客製驗證 | 將 Excel 範本及資料檢核規則外部化，支援批次資料驗證與精確錯誤定位 | 雙層範本防腐、SpEL 動態規則、REST／MinIO／S3／批次串流、精確錯誤儲存格回報 | 文件與試算表處理 |
 | [kms-module](https://github.com/nick54785478/kms-module) | 金鑰管理與密碼學服務 | 集中管理企業金鑰與密碼學操作，支援多種加密、簽章及金鑰生命週期需求 | OpenBao、Google Tink、AES-GCM、數位簽章、HMAC、BYOK、金鑰輪換、多後端路由與防竄改稽核 | 資料保護與資安 |
 | [dlp-module](https://github.com/nick54785478/dlp-module) | 敏感資料偵測與外洩防護 | 在地端辨識文件與內容中的敏感資訊，提供遮罩、阻斷與稽核能力 | 確定性規則、敏感詞典、EDM、文件掃描；ONNX NER 與 Ollama 本地 AI；遮罩、阻斷與零明文稽核 | 資料保護與資安 |
 | [declarative-httpclient-module](https://github.com/nick54785478/declarative-httpclient-module) | 宣告式 HTTP 用戶端整合 | 統一外部 HTTP API 的呼叫方式與共通處理，降低服務整合時的重複程式碼 | RestClient、WebClient、Spring HTTP Interfaces；認證、動態 Header、重試、TraceId、日誌與統一錯誤策略 | 外部系統整合與可觀測性 |
