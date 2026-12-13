@@ -29,9 +29,9 @@
 
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
-| **PDF 文件處理與簽章**<br>[pdf-module](https://github.com/nick54785478/pdf-module) | 自動產出企業 PDF 文件，並提供內容擷取、加浮水印、加密保護與數位簽章防偽能力。 | 電子合約防竄改、薪資單／帳單加密寄送、報表自動套版產出、PDF 文字與圖片解析 | OpenPDF、Apache PDFBox、Eclipse BIRT、浮水印、AES 權限保護、PKCS#7 / PAdES 簽章 |
-| **Excel 匯入匯出與 BOM 處理**<br>[excel-module](https://github.com/nick54785478/excel-module) | 高速處理超大量 Excel 資料的匯入與匯出，支援公式計算、規則檢查與錯誤標記，特別針對製造業料表（BOM）設計。 | 百萬筆營運報表匯出、製造業多階層 BOM 料表匯入、錯誤資料自動標紅回報 | FastExcel、Apache POI、JXLS、百萬級串流、平行分片、動態公式與錯誤回標 |
-| **Excel 範本客製驗證**<br>[customized-validation-module](https://github.com/nick54785478/customized-validation-module) | 將 Excel 格式與資料檢查規則外部化，不用改程式碼就能套用新範本；資料有誤時能精準指出「哪一格填錯」。 | 各部門／客戶自訂匯入格式、批次上傳防呆檢查、精確回報錯誤儲存格位置 | 雙層範本防腐、SpEL 動態規則、REST／MinIO／S3／批次串流、精確儲存格錯誤回報 |
+| **PDF 範本處理模組**<br>[pdf-module](https://github.com/nick54785478/pdf-module) | 自動產出企業 PDF 文件，並提供內容擷取、加浮水印、加密保護與數位簽章防偽能力。 | 電子合約防竄改、薪資單／帳單加密寄送、報表自動套版產出、PDF 文字與圖片解析 | OpenPDF、Apache PDFBox、Eclipse BIRT、浮水印、AES 權限保護、PKCS#7 / PAdES 簽章 |
+| **Excel 範本處理模組**<br>[excel-module](https://github.com/nick54785478/excel-module) | 高速處理超大量 Excel 資料的匯入與匯出，支援公式計算、規則檢查與錯誤標記，特別針對製造業料表（BOM）設計。 | 百萬筆營運報表匯出、製造業多階層 BOM 料表匯入、錯誤資料自動標紅回報 | FastExcel、Apache POI、JXLS、百萬級串流、平行分片、動態公式與錯誤回標 |
+| **Excel 範本客製驗證模組**<br>[customized-validation-module](https://github.com/nick54785478/customized-validation-module) | 將 Excel 格式與資料檢查規則外部化，不用改程式碼就能套用新範本；資料有誤時能精準指出「哪一格填錯」。 | 各部門／客戶自訂匯入格式、批次上傳防呆檢查、精確回報錯誤儲存格位置 | 雙層範本防腐、SpEL 動態規則、REST／MinIO／S3／批次串流、精確儲存格錯誤回報 |
 
 ### 2. 資料保護與資安
 > 保護企業敏感機密與客戶個資，降低資料外洩與竄改風險。
@@ -39,32 +39,32 @@
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
 | **金鑰管理與密碼學服務**<br>[kms-module](https://github.com/nick54785478/kms-module) | 企業的「數位保險箱」，集中管理資料加密金鑰，支援定期更換金鑰、數位簽章與防竄改稽核紀錄。 | 敏感欄位加密、法規要求的定期金鑰輪換、客戶自帶金鑰（BYOK）、稽核追蹤 | OpenBao、Google Tink、AES-GCM、數位簽章、HMAC、BYOK、金鑰輪換、多後端路由 |
-| **敏感資料偵測與外洩防護**<br>[dlp-module](https://github.com/nick54785478/dlp-module) | 企業的「資料安檢門」，完全在公司內部掃描文件與文字，自動抓出個資或機密並進行遮罩或阻斷，資料不上雲端。 | 偵測身分證／信用卡／機密詞彙、外寄或上傳前自動打碼攔截、不留明文的合規稽核 | 確定性規則、敏感詞典、EDM、文件掃描、ONNX NER、Ollama 本地 AI、零明文稽核 |
+| **資料外洩防護模組**<br>[dlp-module](https://github.com/nick54785478/dlp-module) | 企業的「資料安檢門」，完全在公司內部掃描文件與文字，自動抓出個資或機密並進行遮罩或阻斷，資料不上雲端。 | 偵測身分證／信用卡／機密詞彙、外寄或上傳前自動打碼攔截、不留明文的合規稽核 | 確定性規則、敏感詞典、EDM、文件掃描、ONNX NER、Ollama 本地 AI、零明文稽核 |
 
 ### 3. 外部系統整合與檔案傳輸
 > 讓系統與外部廠商、銀行或第三方服務對接時更穩定、好追蹤、不怕漏資料。
 
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
-| **外部 API 整合標準化**<br>[declarative-httpclient-module](https://github.com/nick54785478/declarative-httpclient-module) | 統一系統呼叫外部服務（如金流、物流）的方式，自動處理身分驗證、失敗重試、日誌紀錄與錯誤追蹤。 | 串接多間外部合作夥伴 API、網路瞬斷自動重試、跨系統快速查錯 | RestClient、WebClient、Spring HTTP Interfaces、動態 Header、重試、TraceId |
-| **外部 API 呼叫稽核與監控**<br>[outbound-api-recording-module](https://github.com/nick54785478/outbound-api-recording-module) | 系統對外連線的「黑盒子紀錄器」，自動記錄每次呼叫結果並檢查回應內容，發生異常時即時發送告警。 | 跨系統對帳與責任釐清、外部服務異常即時通知、追蹤失敗交易的後續處理狀態 | OpenFeign、AOP 攔截、業務回應檢核、JPA 稽核紀錄、非同步結案與告警 Hook |
-| **安全檔案傳輸**<br>[file-transmission-module](https://github.com/nick54785478/file-transmission-module) | 安全且可靠地在公司與外部系統間傳送檔案，避免傳到一半檔案毀損、支援失敗自動補救，且連線帳密全程加密。 | 銀行／供應商每日批次對帳檔交換、大檔案安全傳輸、中斷自動補償 | FTP／FTPS／SFTP、同步／非同步任務、零落盤傳輸、2PC 暫存更名、Saga 補償、憑證加密 |
+| **外部 API 標準化模組**<br>[declarative-httpclient-module](https://github.com/nick54785478/declarative-httpclient-module) | 統一系統呼叫外部服務（如金流、物流）的方式，自動處理身分驗證、失敗重試、日誌紀錄與錯誤追蹤。 | 串接多間外部合作夥伴 API、網路瞬斷自動重試、跨系統快速查錯 | RestClient、WebClient、Spring HTTP Interfaces、動態 Header、重試、TraceId |
+| **外部 API 呼叫稽核與監控模組**<br>[outbound-api-recording-module](https://github.com/nick54785478/outbound-api-recording-module) | 系統對外連線的「黑盒子紀錄器」，自動記錄每次呼叫結果並檢查回應內容，發生異常時即時發送告警。 | 跨系統對帳與責任釐清、外部服務異常即時通知、追蹤失敗交易的後續處理狀態 | OpenFeign、AOP 攔截、業務回應檢核、JPA 稽核紀錄、非同步結案與告警 Hook |
+| **安全檔案傳輸模組**<br>[file-transmission-module](https://github.com/nick54785478/file-transmission-module) | 安全且可靠地在公司與外部系統間傳送檔案，避免傳到一半檔案毀損、支援失敗自動補救，且連線帳密全程加密。 | 銀行／供應商每日批次對帳檔交換、大檔案安全傳輸、中斷自動補償 | FTP／FTPS／SFTP、同步／非同步任務、零落盤傳輸、2PC 暫存更名、Saga 補償、憑證加密 |
 
 ### 4. 系統設定、多語系與排程
 > 讓系統具備高度彈性，維運與營運人員無需頻繁依賴工程師改程式。
 
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
-| **動態設定與租戶管理**<br>[setting-module](https://github.com/nick54785478/setting-module) | 提供視覺化管理後台，可直接在畫面上調整功能開關、自訂表單欄位，並支援不同客戶（多租戶）擁有各自設定。 | SaaS 平台依不同客戶客製欄位與功能、營運人員免寫程式動態調整表單 | Angular＋PrimeNG 管理介面、功能設定、動態表單、租戶語系、多租戶隔離與個人化欄位 |
-| **多語系訊息管理**<br>[locale-management-module](https://github.com/nick54785478/locale-management-module) | 集中管理系統的多國語言文字與提示訊息，修改文案後可「即時生效」，不需重新啟動系統。 | 跨國系統切換多國語言、隨時修正系統提示字眼與錯誤訊息 | 動態語系、Caffeine／Redis 快取、全域例外與成功回應攔截、熱更新文案 |
-| **動態排程與批次監控**<br>[schedules-management-module](https://github.com/nick54785478/schedules-management-module) | 企業的「自動化排程與監控台」，管理定時任務並追蹤執行進度，即使主機故障也能自動接手並從斷點繼續跑。 | 每日定時結帳／寄報表、長時批次任務追蹤、多台主機容錯接手 | Quartz JDBCJobStore、Cron／單次任務、分散式鎖、斷點續跑、執行歷程與離線降級 |
+| **動態配置模組**<br>[setting-module](https://github.com/nick54785478/setting-module) | 提供視覺化管理後台，可直接在畫面上調整功能開關、自訂表單欄位，並支援不同客戶（多租戶）擁有各自設定。 | SaaS 平台依不同客戶客製欄位與功能、營運人員免寫程式動態調整表單 | Angular＋PrimeNG 管理介面、功能設定、動態表單、租戶語系、多租戶隔離與個人化欄位 |
+| **多語系管理模組**<br>[locale-management-module](https://github.com/nick54785478/locale-management-module) | 集中管理系統的多國語言文字與提示訊息，修改文案後可「即時生效」，不需重新啟動系統。 | 跨國系統切換多國語言、隨時修正系統提示字眼與錯誤訊息 | 動態語系、Caffeine／Redis 快取、全域例外與成功回應攔截、熱更新文案 |
+| **排程管理模組**<br>[schedules-management-module](https://github.com/nick54785478/schedules-management-module) | 企業的「自動化排程與監控台」，管理定時任務並追蹤執行進度，即使主機故障也能自動接手並從斷點繼續跑。 | 每日定時結帳／寄報表、長時批次任務追蹤、多台主機容錯接手 | Quartz JDBCJobStore、Cron／單次任務、分散式鎖、斷點續跑、執行歷程與離線降級 |
 
 ### 5. 高流量與效能處理
 > 確保系統在瞬間湧入大量使用者時，依然穩定流暢、不出錯。
 
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
-| **高併發與秒殺防護範例**<br>[redis-mvp](https://github.com/nick54785478/redis-mvp) | 展示電商搶購等高流量情境的防護設計，避免系統被瞬間流量塞爆，確保庫存絕不超賣並平順完成資料寫入。 | 限量商品秒殺搶購、活動領券流量管制、高流量下確保扣庫存精準無誤 | Lettuce、Redisson、Redis Stream、AOP 限流、分散式鎖、原子庫存遞減與非同步落庫 |
+| **Redis應用最小化範例**<br>[redis-mvp](https://github.com/nick54785478/redis-mvp) | 展示電商搶購等高流量情境的防護設計，避免系統被瞬間流量塞爆，確保庫存絕不超賣並平順完成資料寫入。 | 限量商品秒殺搶購、活動領券流量管制、高流量下確保扣庫存精準無誤 | Lettuce、Redisson、Redis Stream、AOP 限流、分散式鎖、原子庫存遞減與非同步落庫 |
 
 ---
 
