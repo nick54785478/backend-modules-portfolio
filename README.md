@@ -2,7 +2,7 @@
 
 這裡是我的**企業級後端模組作品集總覽入口**，集中整理並導覽各個可重複使用的後端功能積木（模組）專案。
 
-在開發企業系統時，許多功能（如報表產出、Excel 匯入匯出、資料加密、外部系統串接、定時排程等）幾乎每個專案都會用到。本作品集將這些常見需求整理成 **14 個可獨立運作、也能隨時整合進現有系統的標準化模組**，協助團隊減少重複造輪子、提升系統穩定度與資安防護。
+在開發企業系統時，許多功能（如報表產出、Excel 匯入匯出、資料加密、外部系統串接、定時排程等）幾乎每個專案都會用到。本作品集將這些常見需求整理成 **15 個可獨立運作、也能隨時整合進現有系統的標準化模組**，協助團隊減少重複造輪子、提升系統穩定度與資安防護。
 
 > **給技術團隊的快速補充**：這些模組介於「函式庫（SDK）」與「獨立微服務」之間，可依導入規模彈性調整。多數模組採用 DDD、Clean Architecture 或 Hexagonal Architecture 設計，以 Java / Spring Boot 為核心建置，並附有架構設計文件、API 說明與測試指引。
 
@@ -22,7 +22,7 @@
 
 ## 模組導覽
 
-以下將 14 個模組依**企業常見業務場景**分為五大類，點擊模組連結即可查看各專案的詳細說明與程式碼：
+以下將 15 個模組依**企業常見業務場景**分為五大類，點擊模組連結即可查看各專案的詳細說明與程式碼：
 
 ### 1. 文件與試算表處理
 > 處理企業日常最頻繁的報表產出、合約防偽與大量 Excel 資料匯入匯出。
@@ -41,8 +41,8 @@
 | **金鑰管理與密碼學服務**<br>[kms-module](https://github.com/nick54785478/kms-module) | 企業的「數位保險箱」，集中管理資料加密金鑰，支援定期更換金鑰、數位簽章與防竄改稽核紀錄。 | 敏感欄位加密、法規要求的定期金鑰輪換、客戶自帶金鑰（BYOK）、稽核追蹤 | OpenBao、Google Tink、AES-GCM、數位簽章、HMAC、BYOK、金鑰輪換、多後端路由 |
 | **資料外洩防護模組**<br>[dlp-module](https://github.com/nick54785478/dlp-module) | 企業的「資料安檢門」，完全在公司內部掃描文件與文字，自動抓出個資或機密並進行遮罩或阻斷，資料不上雲端。 | 偵測身分證／信用卡／機密詞彙、外寄或上傳前自動打碼攔截、不留明文的合規稽核 | 確定性規則、敏感詞典、EDM、文件掃描、ONNX NER、Ollama 本地 AI、零明文稽核 |
 
-### 3. 系統整合、訊息通訊與檔案傳輸
-> 讓系統間的非同步事件傳遞，以及與外部廠商、銀行或第三方服務的對接更穩定、好追蹤、不怕漏資料。
+### 3. 系統整合、訊息通訊與檔案服務
+> 讓系統間的非同步事件傳遞、跨雲檔案存取與傳輸，以及與外部廠商、銀行或第三方服務的對接更穩定、好追蹤、不怕漏資料。
 
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
@@ -50,6 +50,7 @@
 | **外部 API 標準化模組**<br>[declarative-httpclient-module](https://github.com/nick54785478/declarative-httpclient-module) | 統一系統呼叫外部服務（如金流、物流）的方式，自動處理身分驗證、失敗重試、日誌紀錄與錯誤追蹤。 | 串接多間外部合作夥伴 API、網路瞬斷自動重試、跨系統快速查錯 | RestClient、WebClient、Spring HTTP Interfaces、動態 Header、重試、TraceId |
 | **外部 API 呼叫稽核與監控模組**<br>[outbound-api-recording-module](https://github.com/nick54785478/outbound-api-recording-module) | 系統對外連線的「黑盒子紀錄器」，自動記錄每次呼叫結果並檢查回應內容，發生異常時即時發送告警。 | 跨系統對帳與責任釐清、外部服務異常即時通知、追蹤失敗交易的後續處理狀態 | OpenFeign、AOP 攔截、業務回應檢核、JPA 稽核紀錄、非同步結案與告警 Hook |
 | **安全檔案傳輸模組**<br>[file-transmission-module](https://github.com/nick54785478/file-transmission-module) | 安全且可靠地在公司與外部系統間傳送檔案，避免傳到一半檔案毀損、支援失敗自動補救，且連線帳密全程加密。 | 銀行／供應商每日批次對帳檔交換、大檔案安全傳輸、中斷自動補償 | FTP／FTPS／SFTP、同步／非同步任務、零落盤傳輸、2PC 暫存更名、Saga 補償、憑證加密 |
+| **通用 S3 物件儲存模組**<br>[s3-module](https://github.com/nick54785478/s3-module) | 企業的「跨雲檔案中心」，免改程式即可切換 RustFS、MinIO、AWS S3 等儲存空間；支援前端直傳不卡後端、雙桶隔離避免棄單污染正式空間，以及超大檔案分段上傳合併，並內建防越權與異常對帳補償。 | 網頁／App 圖片附件直傳、公開表單附件隔離防垃圾檔、百 MB～TB 級影音或備份檔分段上傳、地端與雲端物件儲存自由切換 | Spring Boot 4.2、AWS SDK v2、RustFS／MinIO／AWS S3 一鍵切換、Hexagonal + CQRS + TCC / Saga、Presigned URL、兩段式雙桶搬遷、Multipart 分段上傳 |
 
 ### 4. 系統設定、多語系與排程
 > 讓系統具備高度彈性，維運與營運人員無需頻繁依賴工程師改程式。
@@ -97,7 +98,7 @@
 ## 技術棧總覽（技術人員參考）
 
 - **語言與框架**：Java 17／21／22、Spring Boot、Spring MVC、Spring Data JPA、Angular、TypeScript
-- **資料與快取**：MySQL、MSSQL、H2、Redis、Caffeine、Spring Data JPA
+- **資料、儲存與快取**：MySQL、MSSQL、H2、Redis、Caffeine、Spring Data JPA、AWS S3／MinIO／RustFS（AWS SDK v2）
 - **整合與通訊**：RestClient、WebClient、OpenFeign、HTTP Interfaces、AMQP 1.0（RabbitMQ 4.x／ActiveMQ Artemis／Qpid ProtonJ2）、FTP／FTPS／SFTP
 - **文件與規則**：OpenPDF、Apache PDFBox、BIRT、FastExcel、Apache POI、JXLS、SpEL、EasyRules
 - **資安與分散式**：OpenBao、Google Tink、ONNX、Ollama、Quartz、Redisson、Redis Stream
