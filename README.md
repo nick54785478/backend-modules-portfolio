@@ -2,7 +2,7 @@
 
 這裡是我的**企業級後端模組作品集總覽入口**，集中整理並導覽各個可重複使用的後端功能積木（模組）專案。
 
-在開發企業系統時，許多功能（如報表產出、Excel 匯入匯出、資料加密、外部系統串接、定時排程等）幾乎每個專案都會用到。本作品集將這些常見需求整理成 **15 個可獨立運作、也能隨時整合進現有系統的標準化模組**，協助團隊減少重複造輪子、提升系統穩定度與資安防護。
+在開發企業系統時，許多功能（如報表產出、Excel 匯入匯出、資料加密、外部系統串接、定時排程等）幾乎每個專案都會用到。本作品集將這些常見需求整理成 **16 個可獨立運作、也能隨時整合進現有系統的標準化模組**，協助團隊減少重複造輪子、提升系統穩定度與資安防護。
 
 > **給技術團隊的快速補充**：這些模組介於「函式庫（SDK）」與「獨立微服務」之間，可依導入規模彈性調整。多數模組採用 DDD、Clean Architecture 或 Hexagonal Architecture 設計，以 Java / Spring Boot 為核心建置，並附有架構設計文件、API 說明與測試指引。
 
@@ -22,7 +22,7 @@
 
 ## 模組導覽
 
-以下將 15 個模組依**企業常見業務場景**分為五大類，點擊模組連結即可查看各專案的詳細說明與程式碼：
+以下將 16 個模組依**企業常見業務場景**分為五大類，點擊模組連結即可查看各專案的詳細說明與程式碼：
 
 ### 1. 文件與試算表處理
 > 處理企業日常最頻繁的報表產出、合約防偽與大量 Excel 資料匯入匯出。
@@ -47,6 +47,7 @@
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
 | **AMQP 1.0 訊息通訊模組**<br>[amqp-module](https://github.com/nick54785478/amqp-module) | 微服務間的「跨平台訊息總機」，讓不同系統透過非同步事件溝通且不被單一廠商綁定（免改程式即可切換 RabbitMQ、ActiveMQ Artemis 或 Azure Service Bus），並確保訊息不遺失、緊急補償優先處理、異常自動重試或隔離。 | 微服務事件驅動整合（EDA）、跨系統交易與失敗自動補償（如轉帳 SAGA 退款）、多雲／多環境切換不同訊息佇列服務 | Spring Boot 4.2、AMQP 1.0（Qpid ProtonJ2）、跨 Broker 免改碼切換、`AFTER_COMMIT` 防幽靈事件、Priority 0–9 優先級、退避重試與原生 DLQ、SAGA 範例 |
+| **事件驅動郵件服務模組**<br>[mail-service](https://github.com/nick54785478/mail-service) | 企業的「智慧郵件總控中心」，將驗證碼急件、一般通知與行銷電子報分道處理（急件永遠優先插隊），確保不漏信、不重複轟炸，並具備各系統配額控管、防收件人洗爆與異常一鍵停權機制。 | 登入驗證碼急件寄送、訂單／帳單交易通知、數萬封電子報批次削峰發送、多系統共用寄信中心與配額治理 | Apache Kafka（KRaft）、Transactional Outbox + MySQL `SKIP LOCKED` 優先級插隊、Redis Lua 雙維度限流、消費端 `INSERT IGNORE` 冪等、API Key 與 Kill Switch 治理、DLT 告警 |
 | **外部 API 標準化模組**<br>[declarative-httpclient-module](https://github.com/nick54785478/declarative-httpclient-module) | 統一系統呼叫外部服務（如金流、物流）的方式，自動處理身分驗證、失敗重試、日誌紀錄與錯誤追蹤。 | 串接多間外部合作夥伴 API、網路瞬斷自動重試、跨系統快速查錯 | RestClient、WebClient、Spring HTTP Interfaces、動態 Header、重試、TraceId |
 | **外部 API 呼叫稽核與監控模組**<br>[outbound-api-recording-module](https://github.com/nick54785478/outbound-api-recording-module) | 系統對外連線的「黑盒子紀錄器」，自動記錄每次呼叫結果並檢查回應內容，發生異常時即時發送告警。 | 跨系統對帳與責任釐清、外部服務異常即時通知、追蹤失敗交易的後續處理狀態 | OpenFeign、AOP 攔截、業務回應檢核、JPA 稽核紀錄、非同步結案與告警 Hook |
 | **安全檔案傳輸模組**<br>[file-transmission-module](https://github.com/nick54785478/file-transmission-module) | 安全且可靠地在公司與外部系統間傳送檔案，避免傳到一半檔案毀損、支援失敗自動補救，且連線帳密全程加密。 | 銀行／供應商每日批次對帳檔交換、大檔案安全傳輸、中斷自動補償 | FTP／FTPS／SFTP、同步／非同步任務、零落盤傳輸、2PC 暫存更名、Saga 補償、憑證加密 |
@@ -99,9 +100,9 @@
 
 - **語言與框架**：Java 17／21／22、Spring Boot、Spring MVC、Spring Data JPA、Angular、TypeScript
 - **資料、儲存與快取**：MySQL、MSSQL、H2、Redis、Caffeine、Spring Data JPA、AWS S3／MinIO／RustFS（AWS SDK v2）
-- **整合與通訊**：RestClient、WebClient、OpenFeign、HTTP Interfaces、AMQP 1.0（RabbitMQ 4.x／ActiveMQ Artemis／Qpid ProtonJ2）、FTP／FTPS／SFTP
-- **文件與規則**：OpenPDF、Apache PDFBox、BIRT、FastExcel、Apache POI、JXLS、SpEL、EasyRules
-- **資安與分散式**：OpenBao、Google Tink、ONNX、Ollama、Quartz、Redisson、Redis Stream
+- **整合與通訊**：RestClient、WebClient、OpenFeign、HTTP Interfaces、AMQP 1.0（RabbitMQ 4.x／ActiveMQ Artemis／Qpid ProtonJ2）、Apache Kafka（KRaft）、FTP／FTPS／SFTP
+- **文件與規則**：OpenPDF、Apache PDFBox、BIRT、FastExcel、Apache POI、JXLS、SpEL、EasyRules、Thymeleaf
+- **資安與分散式**：OpenBao、Google Tink、ONNX、Ollama、Quartz、Redisson、Redis Stream、Transactional Outbox
 - **文件與品質**：OpenAPI／Swagger、JUnit、Mockito、MockMvc、Maven、Docker／Docker Compose
 
 ---
