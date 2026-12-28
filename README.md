@@ -2,7 +2,7 @@
 
 這裡是我的**企業級後端模組作品集總覽入口**，集中整理並導覽各個可重複使用的後端功能積木（模組）專案。
 
-在開發企業系統時，許多功能（如報表產出、Excel 匯入匯出、資料加密、外部系統串接、定時排程等）幾乎每個專案都會用到。本作品集將這些常見需求整理成 **16 個可獨立運作、也能隨時整合進現有系統的標準化模組**，協助團隊減少重複造輪子、提升系統穩定度與資安防護。
+在開發企業系統時，許多功能（如報表產出、Excel 匯入匯出、資料加密、外部系統串接、定時排程等）幾乎每個專案都會用到。本作品集將這些常見需求整理成 **17 個可獨立運作、也能隨時整合進現有系統的標準化模組**，協助團隊減少重複造輪子、提升系統穩定度與資安防護。
 
 > **給技術團隊的快速補充**：這些模組介於「函式庫（SDK）」與「獨立微服務」之間，可依導入規模彈性調整。多數模組採用 DDD、Clean Architecture 或 Hexagonal Architecture 設計，以 Java / Spring Boot 為核心建置，並附有架構設計文件、API 說明與測試指引。
 
@@ -22,7 +22,7 @@
 
 ## 模組導覽
 
-以下將 16 個模組依**企業常見業務場景**分為五大類，點擊模組連結即可查看各專案的詳細說明與程式碼：
+以下將 17 個模組依**企業常見業務場景**分為五大類，點擊模組連結即可查看各專案的詳細說明與程式碼：
 
 ### 1. 文件與試算表處理
 > 處理企業日常最頻繁的報表產出、合約防偽與大量 Excel 資料匯入匯出。
@@ -62,11 +62,12 @@
 | **多語系管理模組**<br>[locale-management-module](https://github.com/nick54785478/locale-management-module) | 集中管理系統的多國語言文字與提示訊息，修改文案後可「即時生效」，不需重新啟動系統。 | 跨國系統切換多國語言、隨時修正系統提示字眼與錯誤訊息 | 動態語系、Caffeine／Redis 快取、全域例外與成功回應攔截、熱更新文案 |
 | **排程管理模組**<br>[schedulers-management-module](https://github.com/nick54785478/schedules-management-module) | 企業的「自動化排程與監控台」，管理定時任務並追蹤執行進度，即使主機故障也能自動接手並從斷點繼續跑。 | 每日定時結帳／寄報表、長時批次任務追蹤、多台主機容錯接手 | Quartz JDBCJobStore、Cron／單次任務、分散式鎖、斷點續跑、執行歷程與離線降級 |
 
-### 5. 高流量與效能處理
-> 確保系統在瞬間湧入大量使用者或大批次請求時，依然穩定流暢、不壓垮自家或外部服務。
+### 5. 高流量、分散式發號與效能處理
+> 確保系統在瞬間湧入大量使用者、大批次請求或高併發搶號時，依然穩定流暢、零重號且不壓垮自家或外部服務。
 
 | 模組名稱 | 解決什麼問題（白話說明） | 常見應用場景 | 技術亮點（技術參考） |
 | --- | --- | --- | --- |
+| **分散式取號與多租戶序號模組**<br>[id-generating-module](https://github.com/nick54785478/id-generating-module) | 企業的「統一發號中台」，解決高併發搶號時的重號、死鎖與跨客戶串號問題；支援一鍵切換資料庫強一致或 Redis 極速模式，甚至在同一系統中讓「發票嚴格連號、訂單高併發發號」混合共存，且主機故障時可自動切換不中斷。 | 法規嚴格連號（發票／會計憑證）、電商高併發訂單號、SaaS 多租戶獨立起編（不外洩租戶代號）、微服務全域唯一主鍵與 8D 問題單編號 | Spring Boot 4.2、Snowflake 64-bit（Redis 動態租約＋失效熔斷）、MySQL 防死鎖行鎖、Redis Sentinel + Lua 原子計數、`IDGEN_MODE` 混合路由（DB／Redis／Hybrid）、`X-Tenant-Id` 隔離 |
 | **分散式流量調節模組**<br>[token-bucket-module](https://github.com/nick54785478/token-bucket-module) | 系統的「流量調節器」，像銀行抽號碼牌一樣控制處理速度：對內防止瞬間流量壓垮系統、對外控制呼叫外部 API 的速率避免打爆廠商；超量時可排隊不漏單，並支援免重啟即時調速。 | 突發流量限流保護、大批次呼叫有限流規則的外部 API（先收單再平穩送出）、多台主機同步調速與異常自癒 | Token Bucket、Pull 消費模式、`@FlowControl` AOP、Quartz 動態排程同步、MSSQL 行級鎖與 CAS 補水、JDBC Batch 削峰、死信隔離 |
 | **Redis應用最小化範例**<br>[redis-mvp](https://github.com/nick54785478/redis-mvp) | 展示電商搶購等高流量情境的防護設計，避免系統被瞬間流量塞爆，確保庫存絕不超賣並平順完成資料寫入。 | 限量商品秒殺搶購、活動領券流量管制、高流量下確保扣庫存精準無誤 | Lettuce、Redisson、Redis Stream、AOP 限流、分散式鎖、原子庫存遞減與非同步落庫 |
 
@@ -99,10 +100,10 @@
 ## 技術棧總覽（技術人員參考）
 
 - **語言與框架**：Java 17／21／22、Spring Boot、Spring MVC、Spring Data JPA、Angular、TypeScript
-- **資料、儲存與快取**：MySQL、MSSQL、H2、Redis、Caffeine、Spring Data JPA、AWS S3／MinIO／RustFS（AWS SDK v2）
+- **資料、儲存與快取**：MySQL、MSSQL、H2、Redis（含 Sentinel）、Caffeine、Spring Data JPA、AWS S3／MinIO／RustFS（AWS SDK v2）
 - **整合與通訊**：RestClient、WebClient、OpenFeign、HTTP Interfaces、AMQP 1.0（RabbitMQ 4.x／ActiveMQ Artemis／Qpid ProtonJ2）、Apache Kafka（KRaft）、FTP／FTPS／SFTP
 - **文件與規則**：OpenPDF、Apache PDFBox、BIRT、FastExcel、Apache POI、JXLS、SpEL、EasyRules、Thymeleaf
-- **資安與分散式**：OpenBao、Google Tink、ONNX、Ollama、Quartz、Redisson、Redis Stream、Transactional Outbox
+- **資安與分散式**：OpenBao、Google Tink、ONNX、Ollama、Quartz、Redisson、Redis Stream、Transactional Outbox、Snowflake 雪花演算法
 - **文件與品質**：OpenAPI／Swagger、JUnit、Mockito、MockMvc、Maven、Docker／Docker Compose
 
 ---
